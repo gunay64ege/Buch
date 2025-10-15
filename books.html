@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Bücher Liste</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_books.css') }}">
+
+</head>
+<body>
+    <h1>Bücher</h1>
+    <p><a href="{{ url_for('add_book') }}">Buch hinzufügen</a></p>
+    {# <a href="{{ url_for('edit_book', id=book.id) }}">Edit</a> #}
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul>
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <table border="1" cellpadding="5" cellspacing="0">
+        <thead>
+            <tr>
+                <th>ID</th><th>Titel</th><th>Autor</th><th>Jahr</th><th>Aktionen</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in books %}
+            <tr>
+                <td>{{ book.id }}</td>
+                <td>{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.year }}</td>
+                <td>
+
+                    <a href="{{ url_for('edit_book', id=book.id) }}">Edit</a>
+
+                    <form action="{{ url_for('delete_book', id=book.id) }}" method="post" style="display:inline;">
+                        <button type="submit" class="delete_book" onclick="return confirm('Bist du dir sicher, dass du dieses Buch löschen willst?');">Löschen</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5">Keine Bücher gefunden!</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+
+    {% extends 'base.html' %}
+    {% from 'bootstrap5/form.html' import render_form %}
+
+    {% block title %}Buch hinzufügen{% endblock title %}
+
+    {% block content %}
+    <h1 class="mb-4">Neues Buch hinzufügen</h1>
+    <div class="card p-4">
+        {{ render_form(form) }}
+    </div>
+    <a href="{{ url_for('books') }}" class="btn btn-secondary mt-3">Zurück zur Liste</a>
+       {% endblock content %}
+
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <title>Buch bearbeiten</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_books.css') }}">
+
+<body>
+    <h1>Buch bearbeiten</h1>
+    <p><a href="{{ url_for('books', id=book.id) }}">Zurück zum Buch Liste</a></p>
+    
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul>
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="post">
+        <label>Title:<br><input type="text" name="title" value="{{ book.title }}" required /></label><br><br>
+        <label>ISBN: <br><input type="text" name="ISBN" value="{{ book.isbn }}" required /></label></br><br>
+        <label>Author:<br><input type="text" name="author" value="{{ book.author }}" required /></label><br><br>
+        <label>ISBN: <br>
+        <input type="text" name="ISBN" value="{{ book.isbn if book else '' }}" required /></label></br><br>
+        <label>Year:<br><input type="date" name="year" value="{{ book.year }}" required /></label><br><br>
+        <button type="submit">Buch aktulasieren</button>
+    </form>
+ 
+
+    {% extends 'base.html' %}
+    {% from 'bootstrap5/form.html' import render_form %}
+
+    {% block title %}Buch bearbeiten{% endblock title %}
+ 
+    {% block content %}
+    <h1 class="mb-4">Buch bearbeiten (ID: {{ book.id }})</h1>
+    <div class="card p-4">
+        {{ render_form(form) }}
+    </div>
+    <a href="{{ url_for('books') }}" class="btn btn-secondary mt-3">Zurück zur Liste</a>
+    {% endblock content %}
+
+
+
+</body>
+</html>

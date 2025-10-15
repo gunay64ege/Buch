@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <title>Buch hinzufügen</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_books.css') }}">
+<body>
+    <h1>Buch hinzufügen</h1>
+    <p><a href="{{ url_for('books') }}">Zurück zur Bücherliste</a></p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul>
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" enctype="multipart/form-data">
+      <label>Title:<br><input type="text" name="title" required /></label><br><br>
+      <label>Author:<br><input type="text" name="author" required /></label><br><br>
+      <label>Year:<br><input type="number" name="year" required /></label><br><br>
+      <label>ISBN: <br>
+      <input type="number" name="ISBN" value="{{ book.isbn if book else '' }}" required /></label></br><br>
+      <button type="submit">Buch hinfügen</button>
+    </form>
+
+    {% extends 'base.html' %}
+    {% from 'bootstrap/form.html' import render_form %}
+    {% block title %}Buch hinzufügen{% endblock title %}
+    {% block content %}
+<h1 class="mb-4">Neues Buch hinzufügen</h1>
+<div class="card p-4">
+    
+    <form method="POST" action="{{ url_for('add_book') }}" class="form">
+        {{ form.hidden_tag() }} 
+
+        <div class="row">
+            <div class="col-md-6">
+                {{ render_field(form.title) }} 
+            </div>
+            <div class="col-md-6">
+                {{ render_field(form.author) }}
+            </div>
+        </div>
+
+        {{ render_field(form.year) }}
+
+        {{ render_field(form.submit, class='btn btn-success') }}
+
+        </form>
+</div>
+<a href="{{ url_for('books') }}" class="btn btn-secondary mt-3">Zurück zur Liste</a>
+{% endblock content %}
+
+</body>
+</html>
